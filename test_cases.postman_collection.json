@@ -1,0 +1,238 @@
+{
+	"info": {
+		"_postman_id": "2aa6a2df-c440-4ddc-b05e-0eac7a8ae5cb",
+		"name": "video-api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27028283"
+	},
+	"item": [
+		{
+			"name": "upload video",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/C:/Users/pantv/Videos/assigment/Base video/A-roll.mp4"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/upload",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "trim",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"video_id\": 4,\r\n  \"start_time\": 10,\r\n  \"end_time\": 20\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/trim",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"trim"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "overlay",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "video_id",
+							"value": " 4",
+							"type": "text"
+						},
+						{
+							"key": "overlays",
+							"type": "file",
+							"src": "/C:/Users/pantv/Videos/assigment/Overlay assets _/overlays.json"
+						},
+						{
+							"key": "files",
+							"type": "file",
+							"src": "/C:/Users/pantv/Videos/assigment/Overlay assets _/Image Overlay.png"
+						},
+						{
+							"key": "files",
+							"type": "file",
+							"src": "/C:/Users/pantv/Videos/assigment/Overlay assets _/B-roll 1.mp4"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/overlay",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"overlay"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "watermark",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "video_id",
+							"value": "4",
+							"type": "text"
+						},
+						{
+							"key": "position",
+							"value": "10:10",
+							"type": "text"
+						},
+						{
+							"key": "image_file",
+							"type": "file",
+							"src": "/C:/Users/pantv/Videos/assigment/Overlay assets _/Image Overlay.png"
+						},
+						{
+							"key": "config",
+							"value": "{\n  \"width\": 200,\n  \"height\": 100\n}",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/watermark",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"watermark"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/transcode",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": []
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/transcode?video_id=4",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"transcode"
+					],
+					"query": [
+						{
+							"key": "video_id",
+							"value": "4"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "job status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/status/b0d752869ee44751a16fde030344400b",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"status",
+						"b0d752869ee44751a16fde030344400b"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "download processed video",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/result/ab75d831b8a444aebd01db9d8d221345",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"result",
+						"ab75d831b8a444aebd01db9d8d221345"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": ""
+		}
+	]
+}
